@@ -6,7 +6,6 @@ precision mediump float;
 
 uniform float u_time;
 uniform vec2 u_resolution;
-uniform float u_textSize;
 
 out vec4 fragColor;
 
@@ -83,10 +82,12 @@ vec3 heading(vec2 uv) {
     return cos(col * cos(vec3(d, a, 2.5)) * 0.5 + 0.5);
 }
 
+#define size 16.0
+
 void main() {
     vec2 uv = gl_FragCoord.xy/u_resolution.xy;
-    vec2 muv = mod(gl_FragCoord.xy, u_textSize) / u_textSize;
-    vec2 ruv = floor(gl_FragCoord.xy/u_textSize)*u_textSize/u_resolution.xy;
+    vec2 muv = mod(gl_FragCoord.xy, size) / size;
+    vec2 ruv = floor(gl_FragCoord.xy/size)*size/u_resolution.xy;
     vec3 col = heading(uv);
     vec3 rcol = heading(ruv);
 
