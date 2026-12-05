@@ -32,8 +32,8 @@ function createProgram(gl, vertexShader, fragmentShader) {
 
 function resizeCanvasToDisplaySize(canvas) {
     // Lookup the size the browser is displaying the canvas in CSS pixels.
-    let displayWidth  = canvas.clientWidth;
-    let displayHeight = canvas.clientHeight;
+    let displayWidth  = canvas.clientWidth * 2.0;
+    let displayHeight = canvas.clientHeight * 2.0;
 
     // Check if the canvas is not the same size.
     let needResize = canvas.width  !== displayWidth ||
