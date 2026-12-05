@@ -52,9 +52,9 @@ async function main() {
     let canvas = document.getElementById("c");
     let gl = canvas.getContext('webgl2');
 
-    let fragmentSource = await fetch('style/assets/shader.frag')
+    let fragmentSource = await fetch('/style/assets/shader.frag')
         .then(res => res.text());
-    let vertexSource = await fetch('style/assets/shader.vert')
+    let vertexSource = await fetch('/style/assets/shader.vert')
         .then(res => res.text());
 
     if (!gl) {

@@ -12,12 +12,21 @@
     -webkit-text-size-adjust: 100%;
 }
 
-body {
-    height: 100%;
+.wrapper {
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
-div {
-    text-align: center;
+#title {
+    font-size: 64px;
+    line-height: 1;
+}
+
+p {
+    margin: 0;
 }
 
 button {
@@ -65,58 +74,11 @@ a:active {
     text-decoration: none;
 }
 
-#title {
-    font-size: 64px;
-    line-height: 1;
-}
-
-p {
-    margin: 0;
-}
-
 canvas {
     width: 100%;
-    height: 25rem;
-}
-
-#c {
+    height: 100%;
     position: absolute; /* Or 'absolute' if you want it to scroll with content */
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
     z-index: -1; /* Puts the canvas behind other content */
-}
-
-.main {
-    height: calc(100vh + 130px);
-    margin: auto;
-    flex-direction: column;
-    max-width: 90%;
-}
-
-header {
-    position: sticky;
-    top: 8px;
-    width: 100%;
-    height: 20rem;
-    padding: 2rem;
-    z-index: 2;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-.backdrop {
-    position: absolute;
-    inset: 0;
-    height: 200%;
-    backdrop-filter: blur(16px);
-    mask-image: url(#frostyGlassMask);
-}
-
-.svg-mask {
-    position: absolute;
-    inset: 0;
 }
