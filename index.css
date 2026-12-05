@@ -82,3 +82,8 @@ canvas {
     left: 0;
     z-index: -1; /* Puts the canvas behind other content */
 }
+
+img {
+    position: relative;
+    max-width: 50%;
+}

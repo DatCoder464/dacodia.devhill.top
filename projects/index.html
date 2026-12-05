@@ -3,27 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="/index.css"/>
-    <link rel="icon" href="/style/assets/icon.jpg">
+    <link rel="icon" href="/style/assets/art/icon.jpg">
     <title>DaCodia's Projects</title>
     <script src="/index.js" defer></script>
 </head>
-    <body>
-        <canvas id="c"></canvas>
-        <div class="wrapper">
-            <h1 id="title">Dacodia's Site</h1>
-            <p>Welcome to my Website!</p>
-            <p>This is a website containing projects, blah, and blah</p>
-            <button type="button">
-                <a href="about" target="_parent">About Me</a>
-            </button>
+<style>
 
-            <button type="button">
-                <a href="art" target="_parent">Art</a>
-            </button>
+    #projects div {
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        max-width: 100%;
+    }
 
-            <button type="button">
-                <a href="projects" target="_parent">Projects</a>
-            </button>
+    #projects div a {
+        margin: 0;
+    }
+    canvas {
+        display: flex;
+    }
+</style>
+<body>
+    <canvas id="c"></canvas>
+    <div id="everything">
+        <h1 id="title">Dacodia's Projects</h1>
+        <div id="projects">
+            <h2><a href="sxm2">NVIDIA SXM2 GPU Reverse Engineering</a></h2>
+            <h2><a href="quiplash">Jackbox Quiplash Remake</a></h2>
+            <h2><a href="devhill">devhill.top</a></h2>
+            <h2><a href="ai">Local AI</a></h2>
+            <h2><a href="bbo">β-Barium Borate Growth</a></h2>
+            <h2><a href="ffa">Fibonnacci Algorithm</a></h2>
+<!--            <h2><a href="boat">"Boat"</a></h2>-->
+            <h2><a href="ewaste">E-waste Refurbishment</a></h2>
+            <h2><a href="server">Server Rack</a></h2>
+            <h2><a href="rice">OS Rice</a></h2>
+            <h2><a href="calc-proof">Calculus proofs</a></h2>
         </div>
-    </body>
+    </div>
+</body>
 </html>
