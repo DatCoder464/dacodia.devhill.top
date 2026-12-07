@@ -48,9 +48,17 @@ function resizeCanvasToDisplaySize(canvas) {
     return needResize;
 }
 
+
+
 async function main() {
     let canvas = document.getElementById("c");
     let gl = canvas.getContext('webgl2');
+
+    let scroll = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        scroll = window.scrollY;
+    });
 
     let fragmentSource = await fetch('/style/assets/longShader.frag')
         .then(res => res.text());
@@ -83,6 +91,7 @@ async function main() {
 
     let resolutionUniformLocation = gl.getUniformLocation(program, "u_resolution");
     let timeUniformLocation = gl.getUniformLocation(program, "u_time");
+    let scrollUniformLocation = gl.getUniformLocation(program, "u_scroll");
 
     let t = 0.0;
 
@@ -100,6 +109,7 @@ async function main() {
 
         gl.uniform2f(resolutionUniformLocation, gl.canvas.width, gl.canvas.height);
         gl.uniform1f(timeUniformLocation, t);
+        gl.uniform1f(scrollUniformLocation, scroll);
 
         gl.vertexAttribPointer(
             positionAttributeLocation, 2, gl.FLOAT, false, 0, 0)
@@ -108,9 +118,9 @@ async function main() {
     }
 
     setInterval(function() {
-        t += 0.05;
+        t += 0.01;
         draw();
-    }, 50);
+    }, 10);
 }
 
 window.onload = main;

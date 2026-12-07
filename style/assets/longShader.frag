@@ -6,6 +6,7 @@ precision mediump float;
 
 uniform float u_time;
 uniform vec2 u_resolution;
+uniform float u_scroll;
 
 out vec4 fragColor;
 
@@ -80,9 +81,10 @@ vec3 heading(vec2 uv) {
 }
 
 void main() {
-    vec2 uv = gl_FragCoord.xy/u_resolution.xy;
-    vec2 muv = mod(gl_FragCoord.xy, size) / size;
-    vec2 ruv = floor(gl_FragCoord.xy/size)*size/u_resolution.xy;
+    vec2 coord = (gl_FragCoord.xy - vec2(0.0, u_scroll)) / 4.0;
+    vec2 uv = coord/u_resolution.xy;
+    vec2 muv = mod(coord, size) / size;
+    vec2 ruv = floor(coord/size)*size/u_resolution.xy;
     vec3 col = heading(uv);
     vec3 rcol = heading(ruv);
 
