@@ -118,7 +118,7 @@ async function main() {
     }
 
     setInterval(function() {
-        t += 0.01;
+        t += 0.0025;
         draw();
     }, 10);
 }

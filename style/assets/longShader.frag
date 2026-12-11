@@ -71,7 +71,7 @@ float noise(vec2 p )
     return 0.5 + 0.5*n;
 }
 
-#define size 8.0
+#define size 4.0
 
 vec3 heading(vec2 uv) {
     float red = noise(uv * size * size  + vec2(sin(u_time), cos(u_time)));
@@ -81,7 +81,7 @@ vec3 heading(vec2 uv) {
 }
 
 void main() {
-    vec2 coord = (gl_FragCoord.xy - vec2(0.0, u_scroll)) / 4.0;
+    vec2 coord = (gl_FragCoord.xy - vec2(0.0, 2.0 * u_scroll)) / 4.0;
     vec2 uv = coord/u_resolution.xy;
     vec2 muv = mod(coord, size) / size;
     vec2 ruv = floor(coord/size)*size/u_resolution.xy;
